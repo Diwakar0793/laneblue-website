@@ -75,7 +75,7 @@ jQuery(document).ready(function($) {
 				$('body').addClass('offcanvas-menu');
 				$this.addClass('active');
 			}
-		}) 
+		});
 
 		// click outisde offcanvas
 		$(document).mouseup(function(e) {
@@ -253,7 +253,7 @@ jQuery(document).ready(function($) {
   var OnePageNavigation = function() {
     var navToggler = $('.site-menu-toggle');
 
-   	$("body").on("click", ".main-menu li a[href^='#'], .smoothscroll[href^='#'], .site-mobile-menu .site-nav-wrap li a[href^='#']", function(e) {
+  	$("body").on("click", ".main-menu li a[href^='#'], .smoothscroll[href^='#'], .site-mobile-menu .site-nav-wrap li a[href^='#']", function(e) {
       e.preventDefault();
 
       var hash = this.hash;
@@ -263,11 +263,27 @@ jQuery(document).ready(function($) {
       }, 600, 'easeInOutExpo', function() {
         // window.location.hash = hash;
 
+        // Close mobile menu after clicking any navigation item
+        if ( $('body').hasClass('offcanvas-menu') ) {
+          $('body').removeClass('offcanvas-menu');
+          if ( navToggler.length ) {
+            navToggler.removeClass('active');
+          }
+        }
+
       });
 
     });
   };
   OnePageNavigation();
+
+  // Ensure mobile menu closes immediately when any mobile nav item is clicked
+  $('body').on('click', '.site-mobile-menu .site-nav-wrap a', function() {
+    if ( $('body').hasClass('offcanvas-menu') ) {
+      $('body').removeClass('offcanvas-menu');
+      $('.site-menu-toggle').removeClass('active');
+    }
+  });
 
   var siteScroll = function() {
 
